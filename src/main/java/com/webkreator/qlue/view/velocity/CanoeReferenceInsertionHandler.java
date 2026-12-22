@@ -45,14 +45,18 @@ public class CanoeReferenceInsertionHandler implements ReferenceInsertionEventHa
      * Every spelling of the bypass, and deliberately nothing more.
      *
      * <p>Velocity hands {@code referenceInsert()} the reference's <em>source text</em>, and
-     * {@code ASTReference.getRoot()} recognises exactly four ways to open a reference:
+     * {@code ASTReference.getRoot()} recognises four ordinary ways to open a reference:
      * <code>$name</code>, <code>$!name</code>, <code>${name}</code> and <code>$!{name}</code>
-     * (velocity-engine-core 2.4.1, {@code ASTReference.java}, the <code>startsWith("$!{")</code> /
+     * (velocity-engine-core 2.5, {@code ASTReference.java}, the <code>startsWith("$!{")</code> /
      * <code>equals("${")</code> / <code>startsWith("$")</code> chain). This list is those four with
      * {@link #SAFE_REFERENCE_NAME} and the method-call dot substituted in, so all four spellings of
      * the bypass behave identically and none of them fails silently.
      *
-     * <p>There is no fifth spelling to add. Whitespace inside the braces —
+     * <p>Velocity 2.5 also accepts a redundant dollar inside the braces, <code>${$name}</code> and
+     * <code>$!{$name}</code>, for compatibility with 1.7. Those are deliberately not listed:
+     * <code>${$_x.asis($v)}</code> matches no prefix and so is encoded, which is the safe direction.
+     *
+     * <p>There is no other spelling to add. Whitespace inside the braces —
      * <code>${ _x.asis($v) }</code>, or a newline after the brace — is not a reference at all:
      * Velocity's lexer only enters the reference state on the exact token <code>${</code> or
      * <code>$!{</code>, so the whole thing is emitted as literal template text and this handler
