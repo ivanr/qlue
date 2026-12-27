@@ -1000,7 +1000,17 @@ public class QlueApplication {
         }
 
         if (getBooleanProperty("qlue.devmode.debug", "false")) {
-            _masterWriteRequestDevelopmentInformation(context, page, context.response.getWriter());
+            PrintWriter out;
+
+            try {
+                out = context.response.getWriter();
+            } catch (IllegalStateException e) {
+                // The page has used getOutputStream(), which rules out getWriter(). That's
+                // how DownloadView sends files, for example. Leave the response as it is.
+                return;
+            }
+
+            _masterWriteRequestDevelopmentInformation(context, page, out);
         }
     }
 
