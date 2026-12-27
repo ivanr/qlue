@@ -100,6 +100,8 @@ public class QlueApplication {
 
     private static final String PROPERTY_ADMIN_EMAIL = "qlue.adminEmail";
 
+    private static final String PROPERTY_ADMIN_EMAIL_FROM = "qlue.adminEmailFrom";
+
     private static final String PROPERTY_URGENT_EMAIL = "qlue.urgentEmail";
 
     private String messagesFilename = "com/webkreator/qlue/messages";
@@ -135,6 +137,8 @@ public class QlueApplication {
     private List<CIDRUtils> trustedProxies = null;
 
     private String adminEmail;
+
+    private String adminEmailFrom;
 
     private String urgentEmail;
 
@@ -312,6 +316,8 @@ public class QlueApplication {
             developmentModePassword = getProperty(PROPERTY_DEVMODE_PASSWORD);
 
             adminEmail = getProperty(PROPERTY_ADMIN_EMAIL);
+
+            adminEmailFrom = getProperty(PROPERTY_ADMIN_EMAIL_FROM, adminEmail);
 
             urgentEmail = getProperty(PROPERTY_URGENT_EMAIL);
 
@@ -769,7 +775,7 @@ public class QlueApplication {
 
         // Configure the correct email address.
         try {
-            email.setFrom(adminEmail);
+            email.setFrom(adminEmailFrom);
 
             // If this is a fatal error and we have an
             // email address for emergencies, treat it
@@ -2056,7 +2062,7 @@ public class QlueApplication {
                     // which means that we should send a reminder email.
                     Email email = new SimpleEmail();
                     email.setCharset("UTF-8");
-                    email.setFrom(adminEmail);
+                    email.setFrom(adminEmailFrom);
                     email.addTo(urgentEmail);
                     email.setSubject("[" + getAppPrefix() + "] " + "Suppressed " + urgentCounter + " exception(s) in the last period");
 

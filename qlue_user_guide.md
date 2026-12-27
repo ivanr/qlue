@@ -232,6 +232,18 @@ The routes file can be used to set custom HTTP response headers. If a line begin
 	
 Header configuration directives apply to all routes below themm. Thus, to establish defaults, place your confifuration directives at the top of the routes file. A directive for a header of the same name will overwrite the previous header version; this is useful, for example, to use different caching strategies for different parts of the application.
 
+## Email notifications
+
+Qlue can send an email to the administrator when a page fails with an unhandled exception. Applications can use QlueApplication.sendAdminEmail() to send their own messages in the same way. The following configuration parameters control where these emails go to and come from:
+
+ * qlue.adminEmail - the address to which the emails are sent. If it's not set, nothing is sent.
+
+ * qlue.adminEmailFrom - the address that is used in the From field. It should be an address from which your server is allowed to send email. Defaults to the value of qlue.adminEmail.
+
+ * qlue.urgentEmail - if set, emails about errors are sent to this address, instead of to qlue.adminEmail. The first error is reported straight away; further errors are only counted, and the count is sent once an hour.
+
+The SMTP server is configured using the parameters that start with the "qlue.smtp" prefix.
+
 ## Velocity configuration
 
 The default Velocity configuration should be sufficient for most situations. Custom configuration can be deployed programmatically, by building a custom ViewFactory inherting from VelocityViewFactory. Then override and implement tweakVelocityContext().
